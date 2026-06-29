@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bracket Mundial">
+<meta name="theme-color" content="#0A0A0F">
+<title>Bracket Mundial</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>🏆</text></svg>">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{
+    background:radial-gradient(120% 80% at 50% -10%, #1b160a 0%, #0A0A0F 46%, #0A0A0F 100%);
+    background-attachment:fixed;
+    color:#F4F4F6; font-family:system-ui,-apple-system,sans-serif;
+    min-height:100vh; padding-bottom:48px;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:0 16px;}
+  header{padding-top:28px;text-align:center;}
+  .eyebrow{font-size:12px;letter-spacing:3px;color:#E9B949;text-transform:uppercase;font-weight:700;}
+  h1{font-family:'Arial Narrow','Helvetica Neue',system-ui,sans-serif;font-weight:800;font-size:40px;line-height:1;letter-spacing:1px;text-transform:uppercase;margin:6px 0 0;}
+  .sub{font-size:13px;color:#8C8C99;margin-top:6px;}
+  .tabs{display:flex;gap:8px;overflow-x:auto;padding:18px 0 6px;}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,0.08);background:#16161F;color:#8C8C99;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:7px;}
+  .tab.active{border-color:#E9B949;background:rgba(233,185,73,0.14);color:#F6D98A;}
+  .tab .cnt{font-size:11px;font-weight:600;color:#8C8C99;}
+  .tab.active .cnt{color:#E9B949;}
+  .tab .cnt.done{color:#E9B949;}
+  .ctrl{display:flex;justify-content:space-between;align-items:center;margin:10px 0 14px;gap:10px;}
+  .hint{font-size:12px;color:#8C8C99;}
+  .btns{display:flex;gap:8px;flex:0 0 auto;}
+  .cbtn{padding:7px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);background:transparent;color:#8C8C99;font-size:12px;font-weight:700;cursor:pointer;}
+  .cbtn.active{border-color:#E9B949;background:rgba(233,185,73,0.14);color:#F6D98A;}
+  .cards{display:flex;flex-direction:column;gap:12px;}
+  .card{background:#16161F;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;}
+  .mlabel{font-size:11px;color:#8C8C99;padding:8px 14px 0;letter-spacing:1px;font-weight:700;}
+  .prow{display:flex;align-items:center;gap:12px;padding:12px 14px;border-left:3px solid transparent;cursor:pointer;user-select:none;}
+  .prow.win{background:rgba(233,185,73,0.10);border-left-color:#E9B949;}
+  .prow.nopick{cursor:default;}
+  .divider{height:1px;background:rgba(255,255,255,0.08);}
+  .flag{font-size:22px;width:26px;text-align:center;}
+  .flag.dim{opacity:.35;}
+  .name{flex:1;font-size:15px;font-weight:500;}
+  .name.win{font-weight:700;color:#F6D98A;}
+  .name.tbd{color:#8C8C99;}
+  .nameinput{flex:1;min-width:0;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:8px;color:#F4F4F6;font-size:15px;padding:6px 8px;outline:none;}
+  .score{width:44px;text-align:center;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);border-radius:8px;color:#F4F4F6;font-size:18px;font-weight:700;padding:6px 0;outline:none;}
+  .prow.win .score{border-color:#E9B949;color:#F6D98A;}
+  .score:disabled{background:transparent;opacity:.3;}
+  .penrow{display:flex;gap:8px;padding:10px 14px 12px;align-items:center;flex-wrap:wrap;}
+  .penlabel{font-size:11px;color:#8C8C99;font-weight:700;}
+  .penbtn{padding:5px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);background:transparent;color:#F4F4F6;font-size:12px;font-weight:700;cursor:pointer;}
+  .penbtn.sel{border-color:#E9B949;background:rgba(233,185,73,0.16);color:#F6D98A;}
+  .penbtn:disabled{opacity:.4;}
+  .champ{margin-top:18px;text-align:center;padding:20px 16px;border-radius:16px;background:radial-gradient(80% 120% at 50% 0%, rgba(233,185,73,0.22), rgba(233,185,73,0.04) 70%);border:1px solid rgba(233,185,73,0.4);}
+  .champ .cup{font-size:44px;line-height:1;}
+  .champ .lab{font-size:11px;letter-spacing:3px;color:#E9B949;text-transform:uppercase;font-weight:700;margin-top:8px;}
+  .champ .who{font-family:'Arial Narrow','Helvetica Neue',system-ui,sans-serif;font-size:32px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-top:2px;color:#F6D98A;}
+  footer{text-align:center;margin-top:28px;color:#8C8C99;font-size:11px;}
+</style>
+</head>
+<body>
+<div class="wrap"><div id="root"></div></div>
+<script>
+(function(){
+  "use strict";
+
+  var ROUND_NAMES = ["Dieciseisavos","Octavos","Cuartos","Semifinal","Final"];
+  var ROUND_MATCHES = [16,8,4,2,1];
+  var KEY = "bracketMundial2026html";
+
+  // Orden = siembra: parejas consecutivas son los partidos de dieciseisavos.
+  var INITIAL_TEAMS = [
+    {name:"Paraguay",flag:"🇵🇾"},{name:"Alemania",flag:"🇩🇪"},
+    {name:"Brasil",flag:"🇧🇷"},{name:"Japón",flag:"🇯🇵"},
+    {name:"Costa de Marfil",flag:"🇨🇮"},{name:"Noruega",flag:"🇳🇴"},
+    {name:"México",flag:"🇲🇽"},{name:"Ecuador",flag:"🇪🇨"},
+    {name:"Inglaterra",flag:"🏴󠁧󠁢󠁥󠁮󠁧󠁿"},{name:"RD Congo",flag:"🇨🇩"},
+    {name:"Argentina",flag:"🇦🇷"},{name:"Cabo Verde",flag:"🇨🇻"},
+    {name:"Australia",flag:"🇦🇺"},{name:"Egipto",flag:"🇪🇬"},
+    {name:"Suiza",flag:"🇨🇭"},{name:"Argelia",flag:"🇩🇿"},
+    {name:"Colombia",flag:"🇨🇴"},{name:"Ghana",flag:"🇬🇭"},
+    {name:"Senegal",flag:"🇸🇳"},{name:"Bélgica",flag:"🇧🇪"},
+    {name:"Bosnia",flag:"🇧🇦"},{name:"Estados Unidos",flag:"🇺🇸"},
+    {name:"Austria",flag:"🇦🇹"},{name:"España",flag:"🇪🇸"},
+    {name:"Croacia",flag:"🇭🇷"},{name:"Portugal",flag:"🇵🇹"},
+    {name:"Marruecos",flag:"🇲🇦"},{name:"Países Bajos",flag:"🇳🇱"},
+    {name:"Canadá",flag:"🇨🇦"},{name:"Sudáfrica",flag:"🇿🇦"},
+    {name:"Suecia",flag:"🇸🇪"},{name:"Francia",flag:"🇫🇷"}
+  ];
+  // Llave 15 ya jugada: Canadá venció a Sudáfrica y pasó a Octavos.
+  var INITIAL_RESULTS = { "0-14": {sa:"",sb:"",pen:null,pick:0} };
+
+  var teams = JSON.parse(JSON.stringify(INITIAL_TEAMS));
+  var results = JSON.parse(JSON.stringify(INITIAL_RESULTS));
+  var activeRound = 0;
+  var editing = false;
+
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify({teams:teams,results:results})); }catch(e){} }
+  function load(){ try{ var r=localStorage.getItem(KEY); if(r){var d=JSON.parse(r); if(d.teams)teams=d.teams; if(d.results)results=d.results;} }catch(e){} }
+
+  function esc(s){ return String(s).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c];}); }
+  function attr(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+
+  function getWinner(res,a,b){
+    if(!a||!b||!res) return null;
+    var sa=res.sa, sb=res.sb, pen=res.pen, pick=res.pick;
+    var both = sa!=="" && sb!=="" && sa!=null && sb!=null && !isNaN(Number(sa)) && !isNaN(Number(sb));
+    if(both){
+      var na=Number(sa), nb=Number(sb);
+      if(na>nb) return {team:a,side:0};
+      if(nb>na) return {team:b,side:1};
+      if(pen===0) return {team:a,side:0};
+      if(pen===1) return {team:b,side:1};
+      return null;
+    }
+    if(pick===0) return {team:a,side:0};
+    if(pick===1) return {team:b,side:1};
+    return null;
+  }
+
+  function compute(){
+    var base=[];
+    for(var i=0;i<INITIAL_TEAMS.length;i+=2) base.push({a:teams[i],b:teams[i+1]});
+    var rs=[], cur=base, champ=null;
+    for(var k=0;k<5;k++){
+      rs.push(cur);
+      var winners=cur.map(function(m,mi){ return getWinner(results[k+"-"+mi],m.a,m.b); });
+      if(k===4){ champ = winners[0]?winners[0].team:null; }
+      else{
+        var nx=[];
+        for(var m=0;m<winners.length;m+=2){
+          nx.push({a:winners[m]?winners[m].team:null, b:winners[m+1]?winners[m+1].team:null});
+        }
+        cur=nx;
+      }
+    }
+    return {rounds:rs, champion:champ};
+  }
+
+  function row(mi,side,team,score,isWin){
+    var empty=!team, tappable=!empty && !editing, nameHtml;
+    if(editing && !empty){
+      var bi=mi*2+side;
+      nameHtml='<input class="nameinput" data-act="name" data-idx="'+bi+'" value="'+attr(team.name)+'">';
+    } else {
+      nameHtml='<span class="name'+(isWin?" win":"")+(empty?" tbd":"")+'">'+(empty?"Por definir":esc(team.name))+'</span>';
+    }
+    return '<div class="prow'+(isWin?" win":"")+(tappable?"":" nopick")+'" '+
+      (tappable?('data-act="pick" data-mi="'+mi+'" data-side="'+side+'"'):"")+'>'+
+      '<span class="flag'+(empty?" dim":"")+'">'+(empty?"•":team.flag)+'</span>'+nameHtml+
+      '<input class="score" data-act="score" data-mi="'+mi+'" data-side="'+side+'" inputmode="numeric" placeholder="–" value="'+attr(score==null?"":score)+'" '+(empty?"disabled":"")+'></div>';
+  }
+
+  function penbtn(mi,side,team,sel){
+    return '<button class="penbtn'+(sel?" sel":"")+'" data-act="pen" data-mi="'+mi+'" data-side="'+side+'" '+(team?"":"disabled")+'>'+(team?esc(team.flag+" "+team.name):"—")+'</button>';
+  }
+
+  function render(){
+    var c=compute(), rounds=c.rounds, champion=c.champion;
+    var prog=rounds.map(function(ms,k){ return ms.filter(function(m,mi){ return getWinner(results[k+"-"+mi],m.a,m.b); }).length; });
+    var matches=rounds[activeRound];
+    var html="";
+
+    html+='<header><div class="eyebrow">Camino al título</div><h1>Bracket Mundial</h1>'+
+          '<div class="sub">32 equipos · carga el marcador y el ganador avanza</div></header>';
+
+    if(champion){
+      html+='<div class="champ"><div class="cup">🏆</div><div class="lab">Campeón del Mundo</div>'+
+            '<div class="who">'+esc(champion.flag+" "+champion.name)+'</div></div>';
+    }
+
+    html+='<div class="tabs">';
+    ROUND_NAMES.forEach(function(rn,k){
+      var active=activeRound===k, done=prog[k]===ROUND_MATCHES[k];
+      html+='<button class="tab'+(active?" active":"")+'" data-act="round" data-round="'+k+'">'+rn+
+            '<span class="cnt'+(done?" done":"")+'">'+prog[k]+'/'+ROUND_MATCHES[k]+'</span></button>';
+    });
+    html+='</div>';
+
+    html+='<div class="ctrl"><div class="hint">'+
+          (activeRound===0?"Toca un equipo para que avance · o escribe el marcador":"Se llena solo con los ganadores anteriores")+
+          '</div><div class="btns">'+
+          (activeRound===0?('<button class="cbtn'+(editing?" active":"")+'" data-act="edit">'+(editing?"Listo":"Editar nombres")+'</button>'):"")+
+          '<button class="cbtn" data-act="reset">Reiniciar</button></div></div>';
+
+    html+='<div class="cards">';
+    matches.forEach(function(m,mi){
+      var key=activeRound+"-"+mi, res=results[key]||{sa:"",sb:"",pen:null,pick:null};
+      var w=getWinner(res,m.a,m.b), ws=w?w.side:null;
+      var tie=res.sa!=="" && res.sb!=="" && res.sa===res.sb;
+      html+='<div class="card"><div class="mlabel">PARTIDO '+(mi+1)+'</div>';
+      html+=row(mi,0,m.a,res.sa,ws===0);
+      html+='<div class="divider"></div>';
+      html+=row(mi,1,m.b,res.sb,ws===1);
+      if(tie){
+        html+='<div class="penrow"><span class="penlabel">EMPATE · PENALES:</span>'+
+              penbtn(mi,0,m.a,res.pen===0)+penbtn(mi,1,m.b,res.pen===1)+'</div>';
+      }
+      html+='</div>';
+    });
+    html+='</div>';
+
+    html+='<footer>Tu progreso se guarda en este dispositivo · funciona sin internet.</footer>';
+
+    root.innerHTML=html;
+  }
+
+  function setRes(key,patch){
+    var cur=results[key]||{sa:"",sb:"",pen:null,pick:null};
+    var upd={sa:cur.sa,sb:cur.sb,pen:cur.pen,pick:cur.pick};
+    for(var p in patch) upd[p]=patch[p];
+    results[key]=upd;
+  }
+
+  var root=document.getElementById("root");
+
+  root.addEventListener("click", function(e){
+    var el=e.target.closest("[data-act]"); if(!el) return;
+    var act=el.getAttribute("data-act");
+    if(act==="round"){ activeRound=+el.getAttribute("data-round"); render(); }
+    else if(act==="edit"){ editing=!editing; render(); }
+    else if(act==="reset"){
+      if(confirm("¿Borrar todos los marcadores? Se conservan los nombres y la llave ya jugada (Canadá).")){
+        results=JSON.parse(JSON.stringify(INITIAL_RESULTS)); activeRound=0; save(); render();
+      }
+    }
+    else if(act==="pick"){
+      var key=activeRound+"-"+el.getAttribute("data-mi"), side=+el.getAttribute("data-side");
+      var cur=results[key]||{pick:null};
+      setRes(key,{pick: cur.pick===side?null:side}); save(); render();
+    }
+    else if(act==="pen"){
+      var key2=activeRound+"-"+el.getAttribute("data-mi"), side2=+el.getAttribute("data-side");
+      var cur2=results[key2]||{pen:null};
+      setRes(key2,{pen: cur2.pen===side2?null:side2}); save(); render();
+    }
+  });
+
+  root.addEventListener("change", function(e){
+    var el=e.target.closest("[data-act]"); if(!el) return;
+    var act=el.getAttribute("data-act");
+    if(act==="score"){
+      var key=activeRound+"-"+el.getAttribute("data-mi"), side=+el.getAttribute("data-side");
+      var v=el.value.replace(/[^0-9]/g,"").slice(0,2);
+      var cur=results[key]||{sa:"",sb:"",pen:null,pick:null};
+      var patch={}; patch[side===0?"sa":"sb"]=v;
+      var sa=side===0?v:cur.sa, sb=side===1?v:cur.sb;
+      if(sa!=="" && sb!=="" && sa!==sb) patch.pen=null;
+      setRes(key,patch); save(); render();
+    } else if(act==="name"){
+      var idx=+el.getAttribute("data-idx");
+      teams[idx]={name:el.value, flag:teams[idx].flag}; save(); render();
+    }
+  });
+
+  load();
+  render();
+})();
+</script>
+</body>
+</html>
